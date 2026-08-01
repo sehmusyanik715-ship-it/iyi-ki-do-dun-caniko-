@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 İyi ki Doğdun Caniko 🎉</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    overflow:hidden;
+    background:radial-gradient(circle,#1b0033,#000);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+    color:white;
+}
+#loading{
+    position:absolute;
+    font-size:34px;
+    animation:pulse 1.2s infinite;
+}
+#main{
+    display:none;
+    text-align:center;
+    z-index:2;
+}
+h1{
+    font-size:70px;
+    color:#ff5ea8;
+    text-shadow:0 0 15px #ff5ea8,0 0 35px #ff0088,0 0 70px #ff0088;
+    animation:zoom 2s ease forwards, glow 1.5s infinite alternate;
+}
+p{
+    margin-top:20px;
+    font-size:22px;
+    color:#fff;
+}
+@keyframes zoom{
+    from{opacity:0;transform:scale(.3)}
+    to{opacity:1;transform:scale(1)}
+}
+@keyframes glow{
+    from{transform:scale(1)}
+    to{transform:scale(1.04)}
+}
+@keyframes pulse{
+    50%{opacity:.35}
+}
+.confetti,.heart{
+    position:absolute;
+    top:-20px;
+}
+.confetti{
+    width:10px;
+    height:18px;
+    animation:fall linear infinite;
+}
+.heart{
+    font-size:24px;
+    animation:heartFall linear infinite;
+}
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+@keyframes heartFall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+canvas{
+    position:fixed;
+    inset:0;
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div id="loading">🎁 Bir sürprizin var...</div>
+
+<div id="main">
+<h1>🎉<br>İYİ Kİ DOĞDUN<br>CANİKO ❤️</h1>
+<p>🎂 Nice mutlu yaşlara! 🎂</p>
+</div>
+
+<script>
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+document.getElementById("main").style.display="block";
+},3000);
+
+const colors=["#ff0055","#ffd700","#00d9ff","#00ff88","#ffffff","#ff66ff"];
+
+for(let i=0;i<250;i++){
+ let c=document.createElement("div");
+ c.className="confetti";
+ c.style.left=Math.random()*100+"vw";
+ c.style.background=colors[Math.floor(Math.random()*colors.length)];
+ c.style.animationDuration=(3+Math.random()*4)+"s";
+ c.style.animationDelay=Math.random()*4+"s";
+ document.body.appendChild(c);
+}
+
+for(let i=0;i<60;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(5+Math.random()*5)+"s";
+ h.style.animationDelay=Math.random()*5+"s";
+ document.body.appendChild(h);
+}
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+
+function firework(){
+ let x=Math.random()*canvas.width;
+ let y=Math.random()*canvas.height/2;
+ for(let i=0;i<80;i++){
+   particles.push({
+      x,y,
+      dx:(Math.random()-0.5)*8,
+      dy:(Math.random()-0.5)*8,
+      life:100,
+      color:colors[Math.floor(Math.random()*colors.length)]
+   });
+ }
+}
+
+setInterval(firework,900);
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach((p,index)=>{
+    p.x+=p.dx;
+    p.y+=p.dy;
+    p.dy+=0.03;
+    p.life--;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2,0,Math.PI*2);
+    ctx.fillStyle=p.color;
+    ctx.fill();
+
+    if(p.life<=0){
+       particles.splice(index,1);
+    }
+ });
+
+ requestAnimationFrame(animate);
+}
+animate();
+
+window.onresize=()=>{
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+};
+</script>
+
+</body>
+</html>
